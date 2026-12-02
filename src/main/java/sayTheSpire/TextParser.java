@@ -6,6 +6,8 @@ import com.megacrit.cardcrawl.potions.AbstractPotion;
 import com.megacrit.cardcrawl.relics.AbstractRelic;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import sayTheSpire.utils.CardUtils;
 import sayTheSpire.utils.OutputUtils;
 
@@ -41,6 +43,23 @@ public class TextParser {
             word = word.replaceAll("\\[" + entry.getKey() + "\\]", entry.getValue());
         }
         return word;
+    }
+
+    public static String handleRepeatedEnergies(String text) {
+        // The game shows an amount of energy as that many icons in a row ("Gain [R] [R]." on Seeing Red), which would
+        // otherwise be read as "red energy red energy". A run of two or more is read as a count instead.
+        for (Map.Entry<String, String> entry : OutputUtils.getValidEnergyTypes().entrySet()) {
+            String icon = "[" + entry.getKey() + "]";
+            Matcher matcher = Pattern.compile(Pattern.quote(icon) + "(?: +" + Pattern.quote(icon) + ")+").matcher(text);
+            StringBuffer sb = new StringBuffer();
+            while (matcher.find()) {
+                int count = matcher.group().split(" +").length;
+                matcher.appendReplacement(sb, Matcher.quoteReplacement(count + " " + entry.getValue()));
+            }
+            matcher.appendTail(sb);
+            text = sb.toString();
+        }
+        return text;
     }
 
     public static String handleWordRelicContext(String word) {
@@ -97,6 +116,7 @@ public class TextParser {
 
         // Make sure to convert any return characters to NL to not break parsing
         text = text.replaceAll("\n", " NL ");
+        text = handleRepeatedEnergies(text);
 
         StringBuilder sb = new StringBuilder();
         for (String word : text.split(" ")) {
