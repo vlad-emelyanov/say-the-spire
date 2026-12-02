@@ -36,6 +36,11 @@ public class TolkHandler extends SpeechHandler {
 
     public Boolean silence() {
         Tolk.silence();
+        // Tolk silences JAWS with the COM StopSpeech call, which reports success but stops nothing, so controller
+        // presses never cut off the previous line and speech queued up. A blank string spoken with flush is the stop
+        // JAWS honours; text sent right after it still plays.
+        if ("JAWS".equals(Tolk.detectScreenReader()))
+            Tolk.speak(" ", true);
         return true;
     }
 
