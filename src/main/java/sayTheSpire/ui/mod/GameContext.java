@@ -104,6 +104,13 @@ public class GameContext extends Context {
         case "read detailed intents":
             this.readDetailedIntents();
             return true;
+        case "read path summary":
+            if (AbstractDungeon.screen == AbstractDungeon.CurrentScreen.MAP && Output.mapManager != null) {
+                Output.mapManager.readPathSummary();
+            } else {
+                Output.textLocalized("map.summary.map closed", false);
+            }
+            return true;
         case "inspect up":
             InfoControls.infoControls(InfoControls.Direction.UP);
             break;

@@ -108,6 +108,13 @@ public class TreeNavigator extends MapNavigator {
         Output.text(pathText.toString(), false);
     }
 
+    public VirtualMapNode getSummaryNode() {
+        // The choice that was last read out is what the player is deciding on
+        if (this.pathChoice >= 0 && this.pathChoice < this.pathChoices.size())
+            return this.pathChoices.get(this.pathChoice).getEnd();
+        return this.getViewingNode();
+    }
+
     public void handleFocus(VirtualMapNode node, Boolean isHovered, Boolean shouldAnnounce) {
         if (node == null) {
             Output.text(this.localization.localize("error focus null"), false);

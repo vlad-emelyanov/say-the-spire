@@ -345,6 +345,10 @@
       "read player powers": {
         "label": "Read Player Powers",
         "description": "Read player powers and their stacks."
+      },
+      "read path summary": {
+        "label": "Read Map Route Summary",
+        "description": "On the map, read how many rooms of one type lie on the routes forward from the current choice. Press again to move to the next room type."
       }
     }
   },
@@ -368,6 +372,10 @@
         "error focus null": "Focus node is null; report to mod developer",
         "no path": "no path"
       }
+    },
+    "summary": {
+      "map closed": "Open the map to hear route summaries",
+      "text": "{room}: up to {most} on one route, at least {fewest}, {reachable} reachable"
     },
     "tags": {
       "burning icon": "burning icon",

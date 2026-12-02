@@ -93,6 +93,10 @@ public class InputBuilder {
 
         actions.addAction("read player powers").addKeyboardMapping(true, false, false, Keys.P);
 
+        // Right stick click; the game itself leaves it unbound
+        actions.addAction("read path summary").addKeyboardMapping(true, false, false, Keys.R)
+                .addControllerMapping(9);
+
         return actions;
     }
 

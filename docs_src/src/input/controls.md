@@ -18,6 +18,7 @@ Input and Keyboard Support, go [here](./virtual.md).
 | Exhaust pile, Singing Bowl hp increase, increase ascension level | rb/r1 | f |
 | Discard pile/some contextual options | rt/r2 | w |
 | buffers, map, and settings sliders | right stick | control arrows |
+| map route summary (see [the map](../mod/map.md)) | right stick click | control r |
 | settings/pause | start | backspace |
 | Map, save slots (from main menu), general back option | select | m |
 

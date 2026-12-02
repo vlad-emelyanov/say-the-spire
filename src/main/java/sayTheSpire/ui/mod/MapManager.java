@@ -28,6 +28,12 @@ public class MapManager {
         }
     }
 
+    public void readPathSummary() {
+        if (this.navigator != null) {
+            this.navigator.readPathSummary();
+        }
+    }
+
     // Fix both of these later. This will allow for custom maps
     private VirtualMap getMap() {
         if (!OutputUtils.isInDungeon())

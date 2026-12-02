@@ -21,6 +21,7 @@
 * Added: Temporary HP is now displayed via ctrl+h and within the player buffer.
 * Added: Support for reserves and essences (Collector Downfall character).
 * Added: Downfall boss names are now correctly read out.
+* Added: Route summaries on the map. Press the right stick in (or control r) to hear how many elite monsters (or rests, merchants, treasures, unknowns, or monsters) are on the routes forward from the current choice: the most on one route, the fewest, and how many are reachable. Press again on the same choice to move to the next room type.
 
 ### Developers
 * Changed: Various methods have been changed to increase consistency and to make it more obvious when certain string returning methods should be localized. In particular, getName() has been replaced with getKey() in most circumstances (unless the actual returned value is an actual name such as for MonsterElement.) The GetKey() method should never be localized; it is an identifier.

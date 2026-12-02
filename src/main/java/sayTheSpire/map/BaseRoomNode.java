@@ -67,8 +67,10 @@ public class BaseRoomNode extends VirtualMapNode {
                 continue;
             }
             BaseMapEdge edge = new BaseMapEdge(this, target);
-            if (flightConnected)
+            if (flightConnected) {
                 edge.addTag(this.localization.localize("tags.requires flight"));
+                edge.setRequiresFlight(true);
+            }
             edges.add(edge);
         }
         return edges;

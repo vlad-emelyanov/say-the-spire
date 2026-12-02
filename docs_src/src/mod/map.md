@@ -35,3 +35,24 @@ choice After that it will allow you to browse the choices as before. Note that
 it reads the choice again at the start of the path to avoid confusion, this
 isn't a bug. If moving backwards, the path is read in reverse as you would
 expect, unless you disable this setting in the config file.
+
+## Route Summaries
+
+Following each path to count rooms is slow, so the map viewer can also
+summarize every route forward from the choice you are on. Press the right stick
+in (click it) or control r. The summary counts from the choice that was last
+read out (the room you are hovering with the left stick, or the choice you
+picked with the right stick) all the way to the boss, and it includes that room
+itself. Paths that need flight (Winged Boots) are not counted.
+
+The summary covers one room type at a time and reads, for example, "elite
+monster: up to 3 on one route, at least 1, 5 reachable". "Up to" is the most
+of that room you can visit on a single route, "at least" is the fewest you can
+get away with, and "reachable" is how many of those rooms you could reach by
+any route.
+
+Each summary starts with elite monsters. The room type stays the same as you
+move between choices, so you can compare them: hover a starting room, press
+the right stick, hover the next one, press again. Pressing again without
+moving moves on to the next room type: rest, merchant, treasure, unknown,
+monster, and then back to elite monster.

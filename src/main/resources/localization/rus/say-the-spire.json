@@ -121,6 +121,10 @@
         "no path": "нет пути"
       }
     },
+    "summary": {
+      "map closed": "Откройте карту, чтобы услышать сводку маршрутов",
+      "text": "{room}: до {most} на одном маршруте, минимум {fewest}, всего доступно {reachable}"
+    },
     "tags": {
       "burning icon": "пометка огня",
       "player location": "{player} здесь",

@@ -12,6 +12,10 @@ public abstract class VirtualMapEdge {
 
     public abstract HashSet<String> getTags();
 
+    public Boolean getRequiresFlight() {
+        return false;
+    }
+
     public String getShort(Boolean includeCoordinates) {
         // This needs to be localized later, but I want to get the refactor working first
         VirtualMapNode node = this.getEnd();
