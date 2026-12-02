@@ -48,7 +48,12 @@ public class SpeechManager {
      * 
      * @return True on success, false otherwise
      */
+    // Launch with -DsayTheSpire.logSpeech=true to copy all speech to the log, for testing without a screen reader
+    private static final boolean logSpeech = Boolean.getBoolean("sayTheSpire.logSpeech");
+
     public Boolean output(String text, Boolean interrupt) {
+        if (logSpeech)
+            logger.info("Speech: " + text);
         if (this.currentHandler == null)
             return false;
         return this.currentHandler.output(text, interrupt);
